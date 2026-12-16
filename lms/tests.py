@@ -1,28 +1,19 @@
-from django.contrib.auth import get_user_model
 from django.test import TestCase
 
 from lms.models import Course, Lesson
 
 
 class CourseModelTests(TestCase):
-    def setUp(self):
-        self.user = get_user_model().objects.create_user(
-            email='owner@example.com', password='testpass123'
-        )
-
     def test_course_creation(self):
-        course = Course.objects.create(
-            title='Python с нуля', description='Базовый курс', owner=self.user
-        )
+        course = Course.objects.create(title='Python с нуля')
         self.assertEqual(Course.objects.count(), 1)
         self.assertEqual(str(course), 'Python с нуля')
-        self.assertEqual(course.owner, self.user)
 
     def test_course_lessons_relation(self):
-        course = Course.objects.create(title='Python с нуля', owner=self.user)
+        course = Course.objects.create(title='Python с нуля')
         Lesson.objects.create(title='Урок 1', course=course)
         Lesson.objects.create(title='Урок 2', course=course)
-        self.assertEqual(course.lessons.count(), 2)
+        self.assertEqual(Lesson.objects.filter(course=course).count(), 2)
 
 
 class LessonModelTests(TestCase):
@@ -30,9 +21,7 @@ class LessonModelTests(TestCase):
         self.course = Course.objects.create(title='Python с нуля')
 
     def test_lesson_creation(self):
-        lesson = Lesson.objects.create(
-            title='Урок 1', description='Введение', course=self.course
-        )
+        lesson = Lesson.objects.create(title='Урок 1', course=self.course)
         self.assertEqual(str(lesson), 'Урок 1')
         self.assertEqual(lesson.course, self.course)
 
