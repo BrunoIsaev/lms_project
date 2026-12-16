@@ -1,0 +1,11 @@
+[flake8]
+max-line-length = 120
+extend-ignore = E203, W503
+exclude = .git,__pycache__,venv,*/migrations/*
+per-file-ignores =
+    lms/admin.py: F401
+    lms/views.py: F401, E303
+    lms_project/settings.py: F401, E402
+    lms_project/urls.py: E501
+    users/admin.py: E302
+    users/backends.py: W293
