@@ -4,3 +4,6 @@ db.sqlite3
 venv/
 media/
 *.sqlite3
+.env
+.idea/
+celerybeat-schedule*
